@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💌 Валентинка</title>
+  <style>
+    :root{
+      --bg1:#fff5f7;
+      --bg2:#ffe4ec;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --yes:#ff4d7d;
+      --yes2:#ff2f68;
+      --no:#ffffff;
+      --shadow: 0 18px 45px rgba(0,0,0,.12);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(1200px 700px at 15% 10%, var(--bg2), transparent 60%),
+        radial-gradient(1000px 700px at 90% 70%, #ffd6e3, transparent 60%),
+        linear-gradient(180deg, var(--bg1), #fff);
+      overflow:hidden;
+    }
+
+    .hearts{
+      position:fixed; inset:0; pointer-events:none; opacity:.55;
+      background-image:
+        radial-gradient(circle at 10% 20%, #ff6b9a44 0 12px, transparent 13px),
+        radial-gradient(circle at 80% 30%, #ff6b9a33 0 10px, transparent 11px),
+        radial-gradient(circle at 30% 80%, #ff6b9a33 0 9px, transparent 10px),
+        radial-gradient(circle at 70% 85%, #ff6b9a22 0 14px, transparent 15px);
+      filter: blur(.2px);
+    }
+
+    .card{
+      width:min(560px, 92vw);
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid #ffffffaa;
+      border-radius:24px;
+      padding:28px 22px;
+      box-shadow:var(--shadow);
+      text-align:center;
+      position:relative;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(22px, 4vw, 30px);
+      line-height:1.15;
+    }
+    p{
+      margin:0 0 18px;
+      font-size: clamp(15px, 2.6vw, 17px);
+      opacity:.92;
+    }
+
+    .btns{
+      position:relative;
+      height:120px;
+      margin-top:14px;
+    }
+
+    button{
+      border:0;
+      padding:14px 22px;
+      border-radius:999px;
+      font-size:16px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .yes{
+      background: linear-gradient(180deg, var(--yes), var(--yes2));
+      color:white;
+      box-shadow: 0 10px 22px rgba(255,77,125,.35);
+      position:absolute;
+      left:50%;
+      top:10px;
+      transform: translateX(-110%);
+      min-width:140px;
+    }
+    .yes:hover{ transform: translateX(-110%) scale(1.03); }
+
+    .no{
+      background: var(--no);
+      border:1px solid #ffd1dd;
+      color:#ff2f68;
+      box-shadow: 0 10px 22px rgba(0,0,0,.06);
+      position:absolute;
+      left:50%;
+      top:10px;
+      transform: translateX(10%);
+      min-width:140px;
+    }
+
+    .hint{
+      margin-top:10px;
+      font-size:13px;
+      opacity:.7;
+    }
+
+    /* “Вторая страница” */
+    .hidden{ display:none; }
+    .big{
+      font-size: clamp(18px, 3.5vw, 22px);
+      margin-top:10px;
+    }
+    .badge{
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#ffedf2;
+      border:1px solid #ffd1dd;
+      color:#ff2f68;
+      font-weight:600;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts"></div>
+
+  <!-- Экран 1 -->
+  <main class="card" id="screen1">
+    <div class="badge">💌 14 февраля</div>
+    <h1>Будешь моей валентинкой?</h1>
+    <p>Я приготовил маленький вопрос… и очень надеюсь на правильный ответ 😇</p>
+
+    <div class="btns" id="arena">
+      <button class="yes" id="yesBtn">Да ❤️</button>
+      <button class="no" id="noBtn">Нет 🙈</button>
+    </div>
+
+    <div class="hint" id="hint">Подсказка: кнопка «Нет» немного стесняется…</div>
+  </main>
+
+  <!-- Экран 2 -->
+  <main class="card hidden" id="screen2">
+    <div class="badge">🎉 Ура!</div>
+    <h1 id="finalTitle">Ты — моя валентинка ❤️</h1>
+    <p class="big" id="finalText">
+      Ой жаным сол.Мәз болып қалдым ғой<br/>
+      Енді бірге осы кешті тойлап, әдемі болып бір жерге барып тамақтанайық балапан😉
+    </p>
+  </main>
+
+  <script>
+    // ==== НАСТРОЙКИ (можешь менять текст тут) ====
+    const FINAL_TITLE = "Оййй жаным соооол.Мәз болып қалдым ғой❤️";
+    const FINAL_TEXT  = "Енді бірге осы кешті тойлап, әдемі болып, бір жерге барып тамақтанайық балапан😉";
+
+    // ============================================
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+    const yesBtn  = document.getElementById("yesBtn");
+    const noBtn   = document.getElementById("noBtn");
+    const arena   = document.getElementById("arena");
+    const hint    = document.getElementById("hint");
+
+    // Поставим финальные тексты
+    document.getElementById("finalTitle").textContent = FINAL_TITLE;
+    document.getElementById("finalText").innerText    = FINAL_TEXT;
+
+    // Параметры "убегающей" кнопки
+    let dodgeCount = 0;
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function moveNoButton() {
+      const rect = arena.getBoundingClientRect();
+      const btn  = noBtn.getBoundingClientRect();
+
+      // Границы движения внутри арены
+      const padding = 10;
+      const maxX = rect.width  - btn.width  - padding;
+      const maxY = rect.height - btn.height - padding;
+
+      // Случайная позиция
+      const x = clamp(Math.random() * maxX, padding, maxX);
+      const y = clamp(Math.random() * maxY, padding, maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "none";
+
+      dodgeCount++;
+      if (dodgeCount === 3) hint.textContent = "Она убегает… кажется, правильный ответ очевиден 😄";
+      if (dodgeCount === 6) hint.textContent = "Окей, «Нет» точно не вариант 🙃";
+      if (dodgeCount >= 9) hint.textContent = "Сдаётся мне, «Да» ждёт тебя ❤️";
+    }
+
+    // Чтобы кнопка сначала была нормально расположена по центру:
+    // после первого “побега” переведём в абсолютные координаты.
+    function primeNoButtonPosition() {
+      const rect = arena.getBoundingClientRect();
+      noBtn.style.left = (rect.width / 2 + 20) + "px";
+      noBtn.style.top  = "10px";
+      noBtn.style.transform = "translateX(0)";
+    }
+    primeNoButtonPosition();
+    window.addEventListener("resize", primeNoButtonPosition);
+
+    // Убегает при наведении / попытке нажать (мобилки: touchstart)
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("mousemove", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, {passive:false});
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNoButton(); });
+
+    // Нажали "Да" -> показываем "новую страницу"
+    yesBtn.addEventListener("click", () => {
+      screen1.classList.add("hidden");
+      screen2.classList.remove("hidden");
+
+      // маленькая “милашность”: конфетти из сердечек-эмодзи
+      burstHearts();
+    });
+
+    function burstHearts(){
+      const n = 18;
+      for(let i=0;i<n;i++){
+        const el = document.createElement("div");
+        el.textContent = Math.random() > 0.5 ? "💗" : "💘";
+        el.style.position = "fixed";
+        el.style.left = (50 + (Math.random()*20-10)) + "vw";
+        el.style.top  = (55 + (Math.random()*10-5)) + "vh";
+        el.style.fontSize = (16 + Math.random()*18) + "px";
+        el.style.transition = "transform 1.2s ease, opacity 1.2s ease";
+        el.style.opacity = "1";
+        el.style.pointerEvents = "none";
+        document.body.appendChild(el);
+
+        requestAnimationFrame(() => {
+          const dx = (Math.random()*2-1) * 220;
+          const dy = - (140 + Math.random()*200);
+          el.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.random()*180-90}deg)`;
+          el.style.opacity = "0";
+        });
+
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+  </script>
+</body>
+</html>

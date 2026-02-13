@@ -128,6 +128,21 @@
       font-size:13px;
       margin-bottom:10px;
     }
+
+    /* 🎀 Блок с Tenor GIF на 2 экране */
+    .gif-wrap{
+      margin: 14px auto 10px;
+      width: min(320px, 78vw);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(0,0,0,.10);
+      border: 1px solid #ffffffaa;
+      background: #fff;
+    }
+    .tenor-gif-embed{
+      width:100% !important;
+      margin:0 !important;
+    }
   </style>
 </head>
 
@@ -152,16 +167,32 @@
   <main class="card hidden" id="screen2">
     <div class="badge">🎉 Ура!</div>
     <h1 id="finalTitle">Ты — моя валентинка ❤️</h1>
+
+    <!-- ✅ Tenor GIF (твой) -->
+    <div class="gif-wrap">
+      <div class="tenor-gif-embed"
+           data-postid="2912093415419701311"
+           data-share-method="host"
+           data-aspect-ratio="1"
+           data-width="100%">
+        <a href="https://tenor.com/view/abra%C3%A7ourso-gif-2912093415419701311">Abraçourso Sticker</a>
+        from <a href="https://tenor.com/search/abra%C3%A7ourso-stickers">Abraçourso Stickers</a>
+      </div>
+    </div>
+
     <p class="big" id="finalText">
       Ой жаным сол.Мәз болып қалдым ғой<br/>
       Енді бірге осы кешті тойлап, әдемі болып бір жерге барып тамақтанайық балапан😉
     </p>
   </main>
 
+  <!-- ✅ Tenor script (нужен для embed) -->
+  <script async src="https://tenor.com/embed.js"></script>
+
   <script>
     // ==== НАСТРОЙКИ (можешь менять текст тут) ====
-    const FINAL_TITLE = "Оййй жаным соооол.Мәз болып қалдым ғой❤️";
-    const FINAL_TEXT  = "Енді бірге осы кешті тойлап, әдемі болып, бір жерге барып тамақтанайық балапан😉";
+    const FINAL_TITLE = "УУУУУУУУУУУУУУУУУУУУУУУУ!!!";
+    const FINAL_TEXT  = "Очень сильно люблю тебя Акош❤️";
 
     // ============================================
     const screen1 = document.getElementById("screen1");
@@ -227,6 +258,12 @@
 
       // маленькая “милашность”: конфетти из сердечек-эмодзи
       burstHearts();
+
+      // на всякий случай: если embed не успел прогрузиться
+      // (обычно не нужно, но иногда помогает)
+      if (window.Tenor && typeof window.Tenor.init === "function") {
+        window.Tenor.init();
+      }
     });
 
     function burstHearts(){
